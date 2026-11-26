@@ -1,0 +1,2 @@
+zig build -Doptimize=ReleaseSafe
+./zig-out/bin/_12_01_garden
