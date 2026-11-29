@@ -31,16 +31,15 @@ pub fn main(init: std.process.Init) !void {
     // https://github.com/tr1ckydev/zig_guides/blob/main/guides/filesystem/read_a_file.zig
     // but by the time I found that, I became set on learning to use ArrayList.
     const read_buffer_size = 1024;
-    var read_buffer: [read_buffer_size]u8 = undefined;
-    var read_buffer2: [read_buffer_size]u8 = undefined; // ???
-    var read_object = file.reader(init.io, &read_buffer);
+    var read_buffer: [read_buffer_size]u8 = undefined; // ???
+    var read_object = file.reader(init.io, &.{});
     var reader = &read_object.interface;
 
     var read_list: ArrayList(u8) = .empty;
     defer read_list.deinit(arena);
     while (true) {
-        const n = try reader.readSliceShort(&read_buffer2);
-        try read_list.appendSlice(arena, read_buffer2[0..n]);
+        const n = try reader.readSliceShort(&read_buffer);
+        try read_list.appendSlice(arena, read_buffer[0..n]);
         if (n < read_buffer_size) break;
     }
 
