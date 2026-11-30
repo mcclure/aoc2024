@@ -3,7 +3,7 @@ const std = @import("std");
 const Io = std.Io;
 const NDArray = @import("ndarray").NDArray;
 
-pub fn operate(allocator:std.mem.Allocator, stdout:std.File.Writer, input:NDArray) !void {
+pub fn operate(allocator:std.mem.Allocator, stdout:*std.Io.Writer, input:NDArray(u8, 2)) !void {
 	_ = allocator;
     _ = stdout;
     _ = input;

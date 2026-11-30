@@ -2,7 +2,9 @@ const std = @import("std");
 const Io = std.Io;
 const ArrayList = std.ArrayList;
 const Writer = std.Io.File.Writer;
+const NDArray = @import("ndarray").NDArray;
 const isWhitespace = std.ascii.isWhitespace;
+const operate = @import("garden").operate;
 
 const garden = @import("garden");
 
@@ -76,6 +78,22 @@ pub fn main(init: std.process.Init) !void {
         }
     }
 
-    const array = try arena.alloc([]const []u8, line_count*line_len);
-    _ = array;
+    var input_array = try NDArray(u8, 2).init(.{ line_len, line_count }, arena);
+    var x:usize = 0;
+    var y:usize = 0;
+    var was_whitespace = false;
+    for (read_list.items) |item| {
+        if (isWhitespace(item)) {
+            was_whitespace = true;
+        } else {
+            if (!was_whitespace) {
+                was_whitespace = true;
+                y += 1;
+                x = 0;
+            }
+            input_array.setAt(.{x, y}, item);
+        }
+    }
+
+    try operate(arena, stdout, input_array);
 }

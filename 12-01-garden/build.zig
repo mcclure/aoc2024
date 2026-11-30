@@ -89,6 +89,7 @@ pub fn build(b: *std.Build) void {
     });
 
     const ndarray_module = ndarray_dep.module("ndarray");
+    mod.addImport("ndarray", ndarray_module);
     exe.root_module.addImport("ndarray", ndarray_module);
 
     // This declares intent for the executable to be installed into the
