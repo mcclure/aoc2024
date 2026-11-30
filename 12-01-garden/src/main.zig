@@ -2,12 +2,12 @@ const std = @import("std");
 const Io = std.Io;
 const ArrayList = std.ArrayList;
 const Writer = std.Io.File.Writer;
+const isWhitespace = std.ascii.isWhitespace;
 
 const garden = @import("garden");
 
 pub fn main(init: std.process.Init) !void {
     const arena: std.mem.Allocator = init.arena.allocator(); // Never deallocated
-    //const io = init.io;
     var stdout_buffer: [1024]u8 = undefined;
     var stdout_writer = Writer.init(
         std.Io.File.stdout(),
@@ -43,6 +43,39 @@ pub fn main(init: std.process.Init) !void {
         if (n < read_buffer_size) break;
     }
 
-    try stdout.print("{s}\n", .{read_list.items});
+//    try stdout.print("{s}\n", .{read_list.items});
+//    try stdout.flush();
+    var data_len = read_list.items.len;
+    while (true) {
+        const check = data_len-1;
+        if (!isWhitespace(read_list.items[check])) {
+            break;
+        }
+        if (check == 0) {
+            std.process.fatal("File contains no non-whitespace chars", .{});
+        }
+        data_len = check;
+    }
+    var line_len:usize = 0;
+    while (true) {
+        if (isWhitespace(read_list.items[line_len])) {
+            break;
+        }
+        line_len += 1;
+    }
+    if (line_len == 0) {
+        std.process.fatal("File begins with whitespace?", .{});
+    }
+    var line_count = (data_len+1)/(line_len+1);
+    try stdout.print("abcdf {d}\n", .{line_count});
     try stdout.flush();
+    if (line_count*(line_len+1) != data_len + 1) {
+        line_count = (data_len+2)/(line_len+2);
+        if (line_count*line_len != data_len + 2) {
+            std.process.fatal("File does not seem to contain a rectangular grid? Line length {d}, data length {d}.", .{line_len, data_len});
+        }
+    }
+
+    const array = try arena.alloc([]const []u8, line_count*line_len);
+    _ = array;
 }
