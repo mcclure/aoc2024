@@ -69,8 +69,8 @@ pub fn main(init: std.process.Init) !void {
         std.process.fatal("File begins with whitespace?", .{});
     }
     var line_count = (data_len+1)/(line_len+1);
-    try stdout.print("abcdf {d}\n", .{line_count});
-    try stdout.flush();
+    // try stdout.print("line_len {d} line_count {d}\n", .{line_len, line_count});
+    // try stdout.flush();
     if (line_count*(line_len+1) != data_len + 1) {
         line_count = (data_len+2)/(line_len+2);
         if (line_count*line_len != data_len + 2) {
@@ -86,12 +86,14 @@ pub fn main(init: std.process.Init) !void {
         if (isWhitespace(item)) {
             was_whitespace = true;
         } else {
-            if (!was_whitespace) {
-                was_whitespace = true;
+            if (was_whitespace) {
+                was_whitespace = false;
                 y += 1;
                 x = 0;
             }
             input_array.setAt(.{x, y}, item);
+            //try stdout.print("WROTE: {d},{d}: {c}\n", .{x, y, input_array.at(.{x, y})});
+            x += 1;
         }
     }
 
