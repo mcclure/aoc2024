@@ -86,9 +86,11 @@ pub fn operate(allocator:std.mem.Allocator, stdout:*std.Io.Writer, _input:Array)
 						}
 						if (!walkable) {
 							// Notice the wall is set wrt at, not at2
-							var wall = walls.at(.{xu, yu});
+							const atu:VectorU = @intCast(frame.at);
+							// try stdout.print("\t\tSave wall {d} dir: {d}\n", .{atu, dir});
+							var wall = walls.at(atu);
 							wall[dir] = 1;
-							walls.setAt(.{xu, yu}, wall);
+							walls.setAt(atu, wall);
 						} else {
 							if (status.at(at2u) == 0) {
 								status.setAt(at2u, 1); // Don't visit here again
@@ -104,14 +106,15 @@ pub fn operate(allocator:std.mem.Allocator, stdout:*std.Io.Writer, _input:Array)
 						for (0..4) |dir| {
 							// Scan down or across to uncover entire "side"
 							var ats:Vector = @intCast(VectorU{sxu, syu});
-							const step = dirs[dir%2]; // Positive dirs only
+							const step = dirs[(dir+1)%2]; // Right angle turn, positive dirs only
 							var first = true;
 							while (true) {
 								if (!within(ats, w, h)) { break; } // Went oob
 								const atsu:VectorU = @intCast(ats);
 								var wall = walls.at(atsu); // What's here?
+								// try stdout.print("\t\tSide {d} dir: {d} New? {}\t\twalls {d}{d}{d}{d}\n", .{atsu, dir, first, wall[0],wall[1],wall[2],wall[3]}); // \twalls {d}{d}{d}{d}, wall[0],wall[1],wall[2],wall[3]}
 								if (wall[dir] > 0) {
-									// try stdout.print("\tSide check at: {d} dir: {d} New? {}\n", .{at, dir, first});
+									// try stdout.print("\tSide check at: {d} dir: {d} New? {}\n", .{atsu, dir, first});
 
 									if (first) {
 										// Found a previously unrecorded side
@@ -119,6 +122,7 @@ pub fn operate(allocator:std.mem.Allocator, stdout:*std.Io.Writer, _input:Array)
 										first = false;
 									}
 									wall[dir] = 0; // Erase wall record so we don't count it again
+									// try stdout.print("\t\t…\t\t\t\t\twalls {d}{d}{d}{d}\n", .{wall[0],wall[1],wall[2],wall[3]}); // \twalls {d}{d}{d}{d}, wall[0],wall[1],wall[2],wall[3]}
 									walls.setAt(atsu, wall);
 
 									ats += step; // If this side continues ,it's in this direction
