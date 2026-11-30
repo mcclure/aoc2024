@@ -85,9 +85,10 @@ pub fn operate(allocator:std.mem.Allocator, stdout:*std.Io.Writer, _input:Array)
 							// try stdout.print("\tSecond-level check at: {d} char: {c} ({d}) walkable: {}\n", .{at2, input.at(at2u), input.at(at2u), walkable});
 						}
 						if (!walkable) {
-							var wall = walls.at(at2u);
-							wall[frame.dir] = 1;
-							walls.setAt(at2u, wall);
+							// Notice the wall is set wrt at, not at2
+							var wall = walls.at(.{xu, yu});
+							wall[dir] = 1;
+							walls.setAt(.{xu, yu}, wall);
 						} else {
 							if (status.at(at2u) == 0) {
 								status.setAt(at2u, 1); // Don't visit here again
