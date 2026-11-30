@@ -17,6 +17,10 @@
 /11-02-stones/tmp/
 /12-01-garden/.zig-cache/
 /12-01-garden/zig-out/
+/12-01-garden/zig-pkg/
+/12-02-garden/.zig-cache/
+/12-02-garden/zig-out/
+/12-02-garden/zig-pkg/
 /17-01-cpu/build/
 /17-02-cpu/build/
 scratch/

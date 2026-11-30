@@ -1,2 +1,2 @@
 zig build -Doptimize=ReleaseSafe
-./zig-out/bin/_12_01_garden
+./zig-out/bin/garden data/input.txt
